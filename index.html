@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="apple-touch-icon" sizes="180x180" href="content/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="content/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="content/favicon-16x16.png">
+    <link rel="manifest" href="content/site.webmanifest">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page personnelle de Xingjian Zhang</title>
+
+    <!-- Search and link-preview metadata (LinkedIn, Slack, WeChat, etc.) -->
+    <meta name="description" content="Xingjian Zhang, PhD researcher in machine learning for biomedical imaging at École Polytechnique (LadHyX) and Télécom Paris (LTCI).">
+    <link rel="canonical" href="https://xjzhaang.github.io/">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://xjzhaang.github.io/">
+    <meta property="og:site_name" content="Xingjian Zhang">
+    <meta property="og:title" content="Xingjian Zhang">
+    <meta property="og:description" content="PhD researcher in machine learning for biomedical imaging · École Polytechnique & Télécom Paris">
+    <meta property="og:image" content="https://xjzhaang.github.io/content/profile.png">
+    <meta property="og:image:alt" content="Portrait of Xingjian Zhang">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="profile:first_name" content="Xingjian">
+    <meta property="profile:last_name" content="Zhang">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Xingjian Zhang">
+    <meta name="twitter:description" content="PhD researcher in machine learning for biomedical imaging · École Polytechnique & Télécom Paris">
+    <meta name="twitter:image" content="https://xjzhaang.github.io/content/profile.png">
+    <!-- Font Awesome 6.5.1 (Free), stored locally so icons load without a CDN. License: content/fontawesome/LICENSE.txt -->
+    <link rel="stylesheet" href="content/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="content/fontawesome/css/brands.min.css">
+    <link rel="stylesheet" href="content/fontawesome/css/solid.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 60rem;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+                text-align: left;
+            }
+        }
+
+        .profile-info {
+            flex-grow: 1;
+        }
+
+        .name-section {
+            margin: 1rem 0;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .social-links {
+                justify-content: flex-start;
+            }
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 0 0 2px #eee;
+            margin-top: 1.5rem;
+            margin-right: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .profile-img {
+                width: 160px;
+                height: 160px;
+                margin-left: 3rem;
+
+                
+            }
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+        
+        #about {
+            margin-top: 2rem; /* Increase this value to add more space */
+            text-align: justify; /* Added text justification */
+        }
+
+        /* Sticky navigation styles */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.94);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            width: 100%;
+            border-bottom: 1px solid #eee;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 1.75rem;
+            margin: 0 auto;
+            max-width: 60rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 768px) {
+            nav {
+                justify-content: flex-start;
+            }
+        }
+
+        nav a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.8rem 0 0.65rem;
+            border-bottom: 2px solid transparent;
+            transition: color 0.15s, border-color 0.15s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #00677F;
+            border-bottom-color: #00677F;
+        }
+
+
+        .social-links a:hover {
+            color: #AC145A;
+           
+        }
+        
+        /* Added at line 82 */
+        a {
+            color: #0085CA;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #AC145A;
+        }
+        
+        /* Add some padding to sections to prevent content from being hidden under the sticky nav */
+        section {
+            margin-bottom: 2.5rem;
+            scroll-margin-top: 4rem;
+            padding-bottom: 1rem;
+            /* border-bottom: 1px solid #eee; */
+        }
+
+        @media (min-width: 768px) {
+            .publications-list {
+                padding-left: 2rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .project-container {
+                padding: 1.5rem;
+            }
+        }
+
+        .publications-list {
+            list-style-type: none;
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        .publication-item {
+            position: relative;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            padding-left: 1.5rem;
+            text-align: justify; /* Added text justification */
+        }
+
+        .publication-item::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #014260;
+            font-size: 0.85rem; /* Changed from 1.2rem to match text size */
+            line-height: 1.6; /* Added to ensure vertical alignment */
+        }
+
+        /* New style to emphasize journal names */
+        .publication-item .journal {
+            /* Italicize journal names    */
+            font-style: italic;
+            color: #000000; /* Optional: match bullet color for cohesiveness */
+        }
+
+        /* Own name in author lists: thin underline, no extra weight */
+        .publication-item .me {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+
+        .pdf-link {
+            color: #0085CA;
+            text-decoration: none;
+        }
+        .project-container {
+            margin-top: 1rem;
+            padding: 1.5rem;
+            background: #f8f8f8;
+            border-radius: 8px;
+        }
+
+        .project-subtitle {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .badges img {
+            height: 20px;
+            max-width: 100%;
+        }
+
+        .features ul {
+            margin-bottom: 1rem;
+        }
+
+        .features li {
+            margin-bottom: 0.5rem;
+        }
+        .social-icon {
+            width: 12px;
+            height: 12px;
+            font-size: 12px;
+        }
+
+        /* Phone-only adjustments (desktop layout unchanged) */
+        @media (max-width: 767px) {
+            .header-content {
+                margin-bottom: 1rem;
+            }
+
+            .profile-img {
+                margin: 0 auto;
+            }
+
+            #about {
+                text-align: left;
+            }
+
+            .publications-list {
+                padding-left: 0;
+            }
+
+            .publication-item {
+                text-align: left;
+            }
+
+            .social-links {
+                gap: 0.5rem 0.9rem;
+            }
+
+            .project-container {
+                padding: 1rem;
+            }
+
+            .features ul {
+                margin-left: 1.25rem !important;
+            }
+        }
+
+        /* ---------- Language switching ----------
+           Text exists twice: lang="en" and lang="fr". Only the active one shows. */
+        html[lang="en"] body [lang="fr"],
+        html[lang="fr"] body [lang="en"] {
+            display: none !important;
+        }
+
+        /* ---------- Toggle buttons ---------- */
+        .toggles {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: none;
+            border: 1px solid #ddd;
+            border-radius: 999px;
+            padding: 0.2rem 0.6rem;
+            font: inherit;
+            font-size: 0.8rem;
+            color: #666;
+            cursor: pointer;
+            line-height: 1.4;
+        }
+
+        .toggle-btn:hover {
+            color: #00677F;
+            border-color: #00677F;
+        }
+
+        .lang-btn .lang-opt {
+            opacity: 0.55;
+        }
+
+        html[lang="en"] .lang-btn .lang-opt-en,
+        html[lang="fr"] .lang-btn .lang-opt-fr {
+            opacity: 1;
+            font-weight: 700;
+            color: #00677F;
+        }
+
+        /* Moon shows in light mode, sun in dark mode */
+        .theme-btn .fa-sun { display: none; }
+        html[data-theme="dark"] .theme-btn .fa-sun { display: inline; }
+        html[data-theme="dark"] .theme-btn .fa-moon { display: none; }
+
+        /* Desktop: toggles sit at the right end of the nav bar.
+           Phone: they sit in the top-right corner above the name. */
+        .toggles-nav {
+            margin-left: auto;
+        }
+
+        .toggles-top {
+            display: none;
+        }
+
+        @media (max-width: 767px) {
+            .toggles-nav {
+                display: none;
+            }
+
+            .toggles-top {
+                display: flex;
+                justify-content: flex-end;
+            }
+        }
+
+        /* ---------- Dark theme ---------- */
+        html[data-theme="dark"] {
+            color-scheme: dark;
+        }
+
+        html[data-theme="dark"] body {
+            background: #14171a;
+            color: #d4d7db;
+        }
+
+        html[data-theme="dark"] a { color: #5bb8ea; }
+        html[data-theme="dark"] a:hover,
+        html[data-theme="dark"] .social-links a:hover { color: #e57aa8; }
+
+        html[data-theme="dark"] .social-links a { color: #a0a6ad; }
+
+        html[data-theme="dark"] .nav-container {
+            background-color: rgba(20, 23, 26, 0.94);
+            border-bottom-color: #2b3036;
+        }
+
+        html[data-theme="dark"] nav a { color: #a0a6ad; }
+        html[data-theme="dark"] nav a:hover,
+        html[data-theme="dark"] nav a.active {
+            color: #5cc6d8;
+            border-bottom-color: #5cc6d8;
+        }
+
+        html[data-theme="dark"] h2 { border-bottom-color: #2b3036; }
+
+        html[data-theme="dark"] .profile-img {
+            border-color: #14171a;
+            box-shadow: 0 0 0 2px #2b3036;
+        }
+
+        html[data-theme="dark"] .publication-item::before { color: #6fb0cf; }
+        html[data-theme="dark"] .publication-item .journal { color: #f2f2f2; }
+
+        html[data-theme="dark"] .project-container { background: #1c2025; }
+        html[data-theme="dark"] .project-subtitle { color: #a0a6ad; }
+        html[data-theme="dark"] .contact-email { color: #b8bcc1 !important; }
+
+        html[data-theme="dark"] .toggle-btn {
+            border-color: #3a4047;
+            color: #a0a6ad;
+        }
+
+        html[data-theme="dark"] .toggle-btn:hover {
+            color: #5cc6d8;
+            border-color: #5cc6d8;
+        }
+
+        html[data-theme="dark"] .lang-btn .lang-opt-en,
+        html[data-theme="dark"] .lang-btn .lang-opt-fr {
+            color: inherit;
+        }
+
+        html[data-theme="dark"][lang="en"] .lang-btn .lang-opt-en,
+        html[data-theme="dark"][lang="fr"] .lang-btn .lang-opt-fr {
+            color: #5cc6d8;
+        }
+    </style>
+    <script>
+        // Apply saved language and theme before the page draws (defaults: French, light)
+        (function () {
+            try {
+                var lang = localStorage.getItem('lang');
+                var theme = localStorage.getItem('theme');
+                if (lang === 'en') document.documentElement.lang = 'en';
+                if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="toggles toggles-top">
+            <button type="button" class="toggle-btn lang-btn" aria-label="Switch language / Changer de langue"><span class="lang-opt lang-opt-en">EN</span><span aria-hidden="true">|</span><span class="lang-opt lang-opt-fr">FR</span></button>
+            <button type="button" class="toggle-btn theme-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+        </div>
+        <header>
+            <div class="header-content">
+                <div class="profile-info">
+                    <div class="name-section">
+                        <h1>Xingjian Zhang</h1>
+                        <p lang="en">PhD researcher in machine learning for biomedical imaging and clinical AI</p>
+                        <p lang="fr">Doctorant en apprentissage automatique pour l'imagerie biomédicale et l'IA clinique</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://scholar.google.com/citations?user=wElVc0oAAAAJ&amp;hl=en" target="_blank"> <i class="fa-brands fa-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+                        <a href="https://github.com/xjzhaang" target="_blank">  <i class="fab fa-fw fa-github" aria-hidden="true"></i>GitHub</a>
+                        <a href="https://www.linkedin.com/in/xingjianzhangphd/" target="_blank"> <i class="fab fa-fw fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+                        <a href="content/Xingjian_Zhang_CV.pdf" class="pdf-link"> <i class="fa-solid fa-book" aria-hidden="true"></i> CV </a>
+                    </div>
+                </div>
+                <img src="content/profile.png" alt="Profile" class="profile-img">
+            </div>
+        </header>
+
+        <div class="nav-container">
+            <nav>
+                <a href="#about"><span lang="en">About</span><span lang="fr">À propos</span></a>
+                <a href="#publications">Publications</a>
+                <a href="#projects"><span lang="en">Projects</span><span lang="fr">Projets</span></a>
+                <a href="#contact">Contact</a>
+                <div class="toggles toggles-nav">
+                    <button type="button" class="toggle-btn lang-btn" aria-label="Switch language / Changer de langue"><span class="lang-opt lang-opt-en">EN</span><span aria-hidden="true">|</span><span class="lang-opt lang-opt-fr">FR</span></button>
+                    <button type="button" class="toggle-btn theme-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+                </div>
+            </nav>
+        </div>
+
+        <section id="about">
+            <h2><span lang="en">About me</span><span lang="fr">À propos</span></h2>
+            <p lang="fr">Je suis doctorant au <a href="https://www.ladhyx.polytechnique.fr/fr/">Laboratoire d'hydrodynamique</a> de l'École polytechnique (LADHYX) et au <a href="https://www.telecom-paris.fr/fr/recherche/laboratoires/laboratoire-traitement-et-communication-de-linformation-ltci/les-equipes-de-recherche/image-modelisation-analyse-geometrie-synthese-analyses">Laboratoire de traitement et communication de l'information</a> de Télécom Paris (LTCI), sous la direction d'<a href="https://scholar.google.com/citations?user=jDErd3MAAAAJ&hl=en">Abdul Barakat</a> et d'<a href="https://perso.telecom-paristech.fr/angelini/">Elsa Angelini</a>.</p>
+            <p lang="en">I am a PhD student in the <a href="https://www.ladhyx.polytechnique.fr/fr/">Hydrodynamics Laboratory</a> of École Polytechnique (LADHYX) and the <a href="https://www.telecom-paris.fr/fr/recherche/laboratoires/laboratoire-traitement-et-communication-de-linformation-ltci/les-equipes-de-recherche/image-modelisation-analyse-geometrie-synthese-analyses">Information Processing and Communications Laboratory</a> of Télécom Paris (LTCI), supervised by Prof. <a href="https://scholar.google.com/citations?user=jDErd3MAAAAJ&hl=en">Abdul Barakat</a> and Prof. <a href="https://perso.telecom-paristech.fr/angelini/">Elsa Angelini</a>.</p>
+
+            <p lang="en" style="margin-top: 1rem;">My research develops machine learning methods for biomedical imaging, with a focus on self-supervised learning for cellular phenotyping, generative models for bioimage restoration, and foundation models for computational pathology.</p>
+            <p lang="fr" style="margin-top: 1rem;">Mes recherches portent sur le développement de méthodes d'apprentissage automatique pour l'imagerie biomédicale, en particulier l'apprentissage auto-supervisé pour le phénotypage cellulaire, les modèles génératifs pour la restauration d'images biologiques et les modèles de fondation pour la pathologie computationnelle.</p>
+
+            <p lang="en" style="margin-top: 1rem;">You can download a PDF copy of my CV <a href="content/Xingjian_Zhang_CV.pdf" class="pdf-link">[HERE]</a>.</p>
+            <p lang="fr" style="margin-top: 1rem;">Vous pouvez télécharger mon CV au format PDF (en anglais) <a href="content/Xingjian_Zhang_CV.pdf" class="pdf-link">[ICI]</a>.</p>
+        </section>
+
+        <section id="publications">
+            <h2>Publications</h2>                
+            <h4><span lang="en">Journal Articles</span><span lang="fr">Articles de revues</span></h4>
+            <ul class="publications-list">
+                <li class="publication-item">
+                    <p><span class="me">X. Zhang</span>, A.I. Barakat, and E.D. Angelini, "Generative adversarial and diffusion models for cell microscopy: a review of quantitative applications and diagnostic potential," <span class="journal">Frontiers in Digital Health</span>, 2026. <a href="https://doi.org/10.3389/fdgth.2026.1953784" class="pdf-link">[PDF]</a></p>
+                </li>
+
+                <li class="publication-item">
+                    <p>M.C. Yagüe, <span class="me">X. Zhang</span>, M. Volpatti, Y. Wei, G. Lebedev, J. Gamby, and A.I. Barakat, "Noninvasive real-time monitoring of cellular spatiotemporal dynamics via machine learning-enhanced electrical impedance spectroscopy," <span class="journal">Science Advances</span>, 2025. <a href="https://doi.org/10.1126/sciadv.adx4919" class="pdf-link">[PDF]</a></p>
+                </li>
+
+                <li class="publication-item">
+                    <p>B. Asadipour, R. Ronzano, J. Morizet, <span class="me">X. Zhang</span>, A. Chessel, P. Mahou, M. Aigrot, B. Stankoff, A. Desmazieres, E. Beaurepaire, and C. Stringari, "Label-free nonlinear microscopy probes cellular metabolism and myelin dynamics in live tissue," <span class="journal">Communications Biology</span>, 2025. <a href="https://doi.org/10.1038/s42003-025-09192-4" class="pdf-link">[PDF]</a></p>
+                </li>
+                
+                <li class="publication-item">
+                    <p>C. Leclech, G. Cardillo, B. Roellinger, <span class="me">X. Zhang</span>, J. Frederick, K. Mamchaoui, C. Coirault, and A.I. Barakat, "Micro-scale topography triggers dynamic 3D nuclear deformations," <span class="journal">Advanced Science</span>, 2025. <a href="https://doi.org/10.1002/advs.202410052" class="pdf-link">[PDF]</a></p>
+                </li>
+                
+                <li class="publication-item">
+                    <p>A. Hauguel, K. Kasani, V. Chevance, <span class="me">X. Zhang</span>, A.I. Barakat, S. Haulon, and A. Azarine, "Changes in ascending aorta and aortic arch secondary flow patterns following endovascular repair of the descending thoracic aorta," <span class="journal">European Journal of Vascular and Endovascular Surgery</span>, 2025. <a href="https://doi.org/10.1016/j.ejvs.2025.05.005" class="pdf-link">[PDF]</a></p>
+                </li>
+                
+                <li class="publication-item">
+                    <p>B. Asadipour, E. Beaurepaire, <span class="me">X. Zhang</span>, A. Chessel, P. Mahou, W. Supatto, M.C. Schanne-Klein, and C. Stringari, "Modeling and predicting second harmonic generation from protein molecular structure," <span class="journal">Physical Review X</span>, 2024. <a href="https://journals.aps.org/prx/pdf/10.1103/PhysRevX.14.011038" class="pdf-link">[PDF]</a></p>
+                </li>
+            </ul>
+
+            <h4><span lang="en">Conference Proceedings</span><span lang="fr">Actes de conférences</span></h4>
+            <ul class="publications-list">
+                <li class="publication-item">
+                    <p><span class="me">X. Zhang</span>, C. Leclech, L. Blivet-Bailly, A.I. Barakat, and E.D. Angelini, "Log focal frequency loss for bioimage restoration," <span class="journal">IEEE International Symposium on Biomedical Imaging (ISBI)</span>, 2026. <a href="https://doi.org/10.48550/arXiv.2601.20878" class="pdf-link">[PDF]</a></p>
+                </li>
+                
+                <li class="publication-item">
+                    <p><span class="me">X. Zhang</span>, C. Leclech, B. Roellinger, C. Coirault, E.D. Angelini, and A.I. Barakat, "Myoblast mutation classification via microgroove-induced nuclear deformations," <span class="journal">Medical Imaging with Deep Learning (MIDL)</span>, 2024. <a href="https://openreview.net/pdf?id=687qKBVmEN" class="pdf-link">[PDF]</a></p>
+                </li>
+                
+                <li class="publication-item">
+                    <p>G. Pogudin and <span class="me">X. Zhang</span>, "Interpretable exact linear reductions via positivity," <span class="journal">Computational Methods in Systems Biology (CMSB)</span>, 2021. <a href="https://arxiv.org/pdf/2104.14180" class="pdf-link">[PDF]</a></p>
+                </li>
+            </ul>
+<!--
+            <h4>Pre-prints</h4>
+
+            <ul class="publications-list">
+                <li class="publication-item">
+                    <p>S. Lim, <span class="me">X. Zhang</span>, E. Beaurepaire, and A. Chessel, "BioImageLoader: Easy Handling of Bioimage Datasets for Machine Learning," 2023. <a href="https://arxiv.org/pdf/2303.02158" class="pdf-link">[PDF]</a></p>
+                </li>
+            </ul> -->
+
+        </section>
+
+        <section id="projects">
+            <h2><span lang="en">Projects</span><span lang="fr">Projets</span></h2>
+            <div class="project-container">
+                <h3>BioimageLoader</h3>
+                <p class="project-subtitle" lang="en"><em>Load bioimages for machine learning applications</em></p>
+                <p class="project-subtitle" lang="fr"><em>Charger des images biologiques pour l'apprentissage automatique</em></p>
+                
+                <div class="badges" style="margin: 1rem 0;">
+                    <a href="https://pypi.org/project/bioimageloader/" target="_blank"><img src="https://img.shields.io/pypi/pyversions/bioimageloader" alt="Python version"></a>
+                    <a href="https://pypi.org/project/bioimageloader/" target="_blank"><img src="https://img.shields.io/pypi/v/bioimageloader" alt="PyPI version"></a>
+                    <a href="https://pypi.org/project/bioimageloader/" target="_blank"><img src="https://img.shields.io/pypi/dm/bioimageloader" alt="PyPI download per month"></a>
+                    <a href="https://github.com/LaboratoryOpticsBiosciences/bioimageloader/blob/main/LICENSE" target="_blank"><img src="https://img.shields.io/github/license/LaboratoryOpticsBiosciences/bioimageloader" alt="License"></a>
+                </div>
+
+                <p lang="en"><a href="https://github.com/LaboratoryOpticsBiosciences/bioimageloader" target="_blank">bioimageloader</a> is a python library to make it easy to load bioimage datasets for machine learning and deep learning.</p>
+                <p lang="fr"><a href="https://github.com/LaboratoryOpticsBiosciences/bioimageloader" target="_blank">bioimageloader</a> est une bibliothèque Python qui facilite le chargement de jeux de données d'images biologiques pour l'apprentissage automatique et l'apprentissage profond.</p>
+
+                <p lang="en" style="margin-top: 1rem;">Bioimages come in numerous and inhomogeneous forms. bioimageloader attempts to wrap them in unified interfaces, so that you can easily concatenate, perform image augmentation, and batch-load them.</p>
+                <p lang="fr" style="margin-top: 1rem;">Les images biologiques se présentent sous des formes nombreuses et hétérogènes. bioimageloader les regroupe derrière des interfaces unifiées, ce qui permet de les concaténer, d'appliquer de l'augmentation de données et de les charger par lots.</p>
+
+                <div class="features" style="margin-top: 1.5rem;">
+                    <p lang="en"><strong>bioimageloader provides:</strong></p>
+                    <p lang="fr"><strong>bioimageloader propose&nbsp;:</strong></p>
+                    <ul lang="en" style="list-style-type: decimal; margin-left: 2rem; margin-top: 0.5rem;">
+                        <li>collections of interfaces for popular and public bioimage datasets</li>
+                        <li>image augmentation using <a href="https://albumentations.ai/" target="_blank">albumentations</a>, which is popular and powerful image augmentation library (for 2D images)</li>
+                        <li>compatibility with <a href="https://pytorch.org/" target="_blank">pytorch</a></li>
+                        <li>and with others such as <a href="https://scikit-learn.org/stable/index.html" target="_blank">scikit-learn</a> and <a href="https://www.tensorflow.org/" target="_blank">tensorflow</a></li>
+                    </ul>
+                    <ul lang="fr" style="list-style-type: decimal; margin-left: 2rem; margin-top: 0.5rem;">
+                        <li>des interfaces pour des jeux de données d'images biologiques publics et répandus</li>
+                        <li>l'augmentation d'images avec <a href="https://albumentations.ai/" target="_blank">albumentations</a>, une bibliothèque populaire et performante (pour les images 2D)</li>
+                        <li>la compatibilité avec <a href="https://pytorch.org/" target="_blank">pytorch</a></li>
+                        <li>ainsi qu'avec d'autres outils comme <a href="https://scikit-learn.org/stable/index.html" target="_blank">scikit-learn</a> et <a href="https://www.tensorflow.org/" target="_blank">tensorflow</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>
+                <span lang="en">Email:</span><span lang="fr">E-mail&nbsp;:</span> <span class="contact-email" style="color:#555">xingjian.zhang@melix.org</span>
+            </p>
+            <p lang="en" style="margin-top: 0.5rem;">Office: Batiment 104, Bd des Maréchaux, 91120, Palaiseau</p>
+            <p lang="fr" style="margin-top: 0.5rem;">Bureau&nbsp;: Bâtiment 104, Bd des Maréchaux, 91120 Palaiseau</p>
+        </section>
+    </div>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Underline the nav link of the section currently on screen
+        const navLinks = document.querySelectorAll('nav a');
+        const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href')));
+        function updateActiveLink() {
+            const offset = 120; // a bit below the sticky nav
+            let current = sections[0];
+            sections.forEach(s => {
+                if (s.getBoundingClientRect().top - offset <= 0) current = s;
+            });
+            // At the bottom of the page, highlight the last section
+            if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+                current = sections[sections.length - 1];
+            }
+            navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+        }
+        window.addEventListener('scroll', updateActiveLink, { passive: true });
+        updateActiveLink();
+
+        // Language and theme toggles (choice is remembered in this browser)
+        const titles = { en: "Xingjian Zhang's Homepage", fr: "Page personnelle de Xingjian Zhang" };
+        const root = document.documentElement;
+        function save(key, value) {
+            try { localStorage.setItem(key, value); } catch (e) {}
+        }
+        function applyLang(lang) {
+            root.lang = lang;
+            document.title = titles[lang];
+        }
+        applyLang(root.lang === 'en' ? 'en' : 'fr');
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const next = root.lang === 'fr' ? 'en' : 'fr';
+                applyLang(next);
+                save('lang', next);
+            });
+        });
+
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const dark = root.getAttribute('data-theme') !== 'dark';
+                if (dark) root.setAttribute('data-theme', 'dark');
+                else root.removeAttribute('data-theme');
+                save('theme', dark ? 'dark' : 'light');
+            });
+        });
+    </script>
+</body>
+</html>
