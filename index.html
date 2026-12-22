@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <link rel="apple-touch-icon" sizes="180x180" href="content/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="content/favicon-32x32.png">
@@ -7,7 +7,7 @@
     <link rel="manifest" href="content/site.webmanifest">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page personnelle de Xingjian Zhang</title>
+    <title>Xingjian Zhang's Homepage</title>
 
     <!-- Search and link-preview metadata (LinkedIn, Slack, WeChat, etc.) -->
     <meta name="description" content="Xingjian Zhang, PhD researcher in machine learning for biomedical imaging at École Polytechnique (LadHyX) and Télécom Paris (LTCI).">
@@ -19,8 +19,8 @@
     <meta property="og:description" content="PhD researcher in machine learning for biomedical imaging · École Polytechnique & Télécom Paris">
     <meta property="og:image" content="https://xjzhaang.github.io/content/profile.png">
     <meta property="og:image:alt" content="Portrait of Xingjian Zhang">
-    <meta property="og:locale" content="fr_FR">
-    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="fr_FR">
     <meta property="profile:first_name" content="Xingjian">
     <meta property="profile:last_name" content="Zhang">
     <meta name="twitter:card" content="summary">
@@ -335,6 +335,25 @@
             .features ul {
                 margin-left: 1.25rem !important;
             }
+
+            /* Let nav tabs wrap instead of being cut off when the text is enlarged
+               (e.g. WeChat or phone large-font settings) */
+            nav {
+                flex-wrap: wrap;
+                column-gap: 1.25rem;
+                row-gap: 0;
+                overflow-x: visible;
+            }
+
+            nav a {
+                padding: 0.55rem 0 0.45rem;
+            }
+
+            /* Long unbroken strings (email, URLs) wrap instead of widening the page */
+            .contact-email,
+            .publication-item {
+                overflow-wrap: anywhere;
+            }
         }
 
         /* ---------- Language switching ----------
@@ -471,12 +490,12 @@
         }
     </style>
     <script>
-        // Apply saved language and theme before the page draws (defaults: French, light)
+        // Apply saved language and theme before the page draws (defaults: English, light)
         (function () {
             try {
                 var lang = localStorage.getItem('lang');
                 var theme = localStorage.getItem('theme');
-                if (lang === 'en') document.documentElement.lang = 'en';
+                if (lang === 'fr') document.documentElement.lang = 'fr';
                 if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
             } catch (e) {}
         })();
@@ -674,7 +693,7 @@
             root.lang = lang;
             document.title = titles[lang];
         }
-        applyLang(root.lang === 'en' ? 'en' : 'fr');
+        applyLang(root.lang === 'fr' ? 'fr' : 'en');
 
         document.querySelectorAll('.lang-btn').forEach(btn => {
             btn.addEventListener('click', () => {
